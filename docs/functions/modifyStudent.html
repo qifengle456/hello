@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>modifyStudent()</title>
+<style>
+body{margin:0;background:#f5f5f2;font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#222}
+header{background:#002fa7;color:#fff;padding:22px 32px}
+header h1{margin:0 0 6px;font-size:24px}
+header p{margin:0;opacity:.85;font-size:14px}
+main{padding:24px 32px;max-width:1100px;margin:0 auto}
+pre{background:#1c1c1c;color:#e8e8e8;padding:18px 20px;border-radius:8px;overflow:auto;font-family:Consolas,"Courier New",monospace;font-size:13.5px;line-height:1.55}
+pre .ln{color:#777;user-select:none;display:inline-block;width:3.2em;text-align:right;margin-right:1.2em}
+.code-line{display:block}
+.k{color:#7fd1ff} .s{color:#e0b56b} .c{color:#8f9b7a} .n{color:#c3a6ff}
+nav{margin:0 0 18px;font-size:14px}
+nav a{color:#002fa7;text-decoration:none;margin-right:16px}
+nav a:hover{text-decoration:underline}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:8px;overflow:hidden}
+th,td{padding:10px 14px;border-bottom:1px solid #e4e4de;text-align:left;font-size:14px}
+th{background:#eee;}
+a{color:#002fa7}
+</style></head><body><header><h1>modifyStudent()</h1><p>student_register.cpp 第 302–354 行 · void modifyStudent()</p></header>
+<main><nav><a href="index.html">← 函数索引</a><a href="../index.html">所有函数</a></nav>
+<pre><span class="code-line"><span class="ln">302</span><span class="k">void</span> modifyStudent()</span>
+<span class="code-line"><span class="ln">303</span>{</span>
+<span class="code-line"><span class="ln">304</span>    clearScreen();</span>
+<span class="code-line"><span class="ln">305</span>    <span class="k">if</span> (n == <span class="n">0</span>)</span>
+<span class="code-line"><span class="ln">306</span>    {</span>
+<span class="code-line"><span class="ln">307</span>        <span class="k">cout</span> &lt;&lt; <span class="s">&quot;目前还没有登记任何学生信息！&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">308</span>        pauseAndReturn();</span>
+<span class="code-line"><span class="ln">309</span>        <span class="k">return</span>;</span>
+<span class="code-line"><span class="ln">310</span>    }</span>
+<span class="code-line"><span class="ln">311</span></span>
+<span class="code-line"><span class="ln">312</span>    <span class="k">char</span> id[<span class="n">20</span>] = { <span class="n">0</span> };</span>
+<span class="code-line"><span class="ln">313</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;要修改的学号：&quot;</span>;</span>
+<span class="code-line"><span class="ln">314</span>    <span class="k">cin</span> &gt;&gt; id;</span>
+<span class="code-line"><span class="ln">315</span>    clearBuf();</span>
+<span class="code-line"><span class="ln">316</span></span>
+<span class="code-line"><span class="ln">317</span>    <span class="k">int</span> pos = findById(id);</span>
+<span class="code-line"><span class="ln">318</span>    <span class="k">if</span> (pos == -<span class="n">1</span>)</span>
+<span class="code-line"><span class="ln">319</span>    {</span>
+<span class="code-line"><span class="ln">320</span>        <span class="k">cout</span> &lt;&lt; <span class="s">&quot;没有找到&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">321</span>        pauseAndReturn();</span>
+<span class="code-line"><span class="ln">322</span>        <span class="k">return</span>;</span>
+<span class="code-line"><span class="ln">323</span>    }</span>
+<span class="code-line"><span class="ln">324</span></span>
+<span class="code-line"><span class="ln">325</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;当前信息：&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">326</span>    showOne(pos);</span>
+<span class="code-line"><span class="ln">327</span></span>
+<span class="code-line"><span class="ln">328</span>    <span class="k">char</span> oldId[<span class="n">20</span>] = { <span class="n">0</span> };</span>
+<span class="code-line"><span class="ln">329</span>    strcpy_s(oldId, <span class="k">sizeof</span>(oldId), stu[pos].id);</span>
+<span class="code-line"><span class="ln">330</span></span>
+<span class="code-line"><span class="ln">331</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;=====请重新录入该学生信息=====&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">332</span>    Student temp;</span>
+<span class="code-line"><span class="ln">333</span>    strcpy_s(temp.id, <span class="k">sizeof</span>(temp.id), stu[pos].id);</span>
+<span class="code-line"><span class="ln">334</span>    strcpy_s(temp.name, <span class="k">sizeof</span>(temp.name), stu[pos].name);</span>
+<span class="code-line"><span class="ln">335</span>    temp.age = stu[pos].age;</span>
+<span class="code-line"><span class="ln">336</span>    strcpy_s(temp.sex, <span class="k">sizeof</span>(temp.sex), stu[pos].sex);</span>
+<span class="code-line"><span class="ln">337</span>    strcpy_s(temp.birth, <span class="k">sizeof</span>(temp.birth), stu[pos].birth);</span>
+<span class="code-line"><span class="ln">338</span>    strcpy_s(temp.addr, <span class="k">sizeof</span>(temp.addr), stu[pos].addr);</span>
+<span class="code-line"><span class="ln">339</span>    strcpy_s(temp.phone, <span class="k">sizeof</span>(temp.phone), stu[pos].phone);</span>
+<span class="code-line"><span class="ln">340</span>    strcpy_s(temp.email, <span class="k">sizeof</span>(temp.email), stu[pos].email);</span>
+<span class="code-line"><span class="ln">341</span>    readStudentData(temp);</span>
+<span class="code-line"><span class="ln">342</span>    clearBuf();</span>
+<span class="code-line"><span class="ln">343</span></span>
+<span class="code-line"><span class="ln">344</span>    <span class="k">if</span> (strcmp(temp.id, oldId) != <span class="n">0</span> &amp;&amp; findById(temp.id) != -<span class="n">1</span>)</span>
+<span class="code-line"><span class="ln">345</span>    {</span>
+<span class="code-line"><span class="ln">346</span>        <span class="k">cout</span> &lt;&lt; <span class="s">&quot;该学号已被其他学生占用，本次修改取消。&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">347</span>        pauseAndReturn();</span>
+<span class="code-line"><span class="ln">348</span>        <span class="k">return</span>;</span>
+<span class="code-line"><span class="ln">349</span>    }</span>
+<span class="code-line"><span class="ln">350</span></span>
+<span class="code-line"><span class="ln">351</span>    stu[pos] = temp;</span>
+<span class="code-line"><span class="ln">352</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;修改成功&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">353</span>    pauseAndReturn();</span>
+<span class="code-line"><span class="ln">354</span>}</span></pre></main></body></html>
