@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>handleChoice()</title>
+<style>
+body{margin:0;background:#f5f5f2;font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#222}
+header{background:#002fa7;color:#fff;padding:22px 32px}
+header h1{margin:0 0 6px;font-size:24px}
+header p{margin:0;opacity:.85;font-size:14px}
+main{padding:24px 32px;max-width:1100px;margin:0 auto}
+pre{background:#1c1c1c;color:#e8e8e8;padding:18px 20px;border-radius:8px;overflow:auto;font-family:Consolas,"Courier New",monospace;font-size:13.5px;line-height:1.55}
+pre .ln{color:#777;user-select:none;display:inline-block;width:3.2em;text-align:right;margin-right:1.2em}
+.code-line{display:block}
+.k{color:#7fd1ff} .s{color:#e0b56b} .c{color:#8f9b7a} .n{color:#c3a6ff}
+nav{margin:0 0 18px;font-size:14px}
+nav a{color:#002fa7;text-decoration:none;margin-right:16px}
+nav a:hover{text-decoration:underline}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:8px;overflow:hidden}
+th,td{padding:10px 14px;border-bottom:1px solid #e4e4de;text-align:left;font-size:14px}
+th{background:#eee;}
+a{color:#002fa7}
+</style></head><body><header><h1>handleChoice()</h1><p>student_register.cpp 第 564–581 行 · void handleChoice(int choice)</p></header>
+<main><nav><a href="index.html">← 函数索引</a><a href="../index.html">所有函数</a></nav>
+<pre><span class="code-line"><span class="ln">564</span><span class="k">void</span> handleChoice(<span class="k">int</span> choice)</span>
+<span class="code-line"><span class="ln">565</span>{</span>
+<span class="code-line"><span class="ln">566</span>    <span class="k">switch</span> (choice)</span>
+<span class="code-line"><span class="ln">567</span>    {</span>
+<span class="code-line"><span class="ln">568</span>    <span class="k">case</span> <span class="n">1</span>: inputStudent();                 <span class="k">break</span>;</span>
+<span class="code-line"><span class="ln">569</span>    <span class="k">case</span> <span class="n">2</span>: showAll();                      <span class="k">break</span>;</span>
+<span class="code-line"><span class="ln">570</span>    <span class="k">case</span> <span class="n">3</span>: modifyStudent();                <span class="k">break</span>;</span>
+<span class="code-line"><span class="ln">571</span>    <span class="k">case</span> <span class="n">4</span>: deletestudent();                <span class="k">break</span>;</span>
+<span class="code-line"><span class="ln">572</span>    <span class="k">case</span> <span class="n">5</span>: searchStudent();                <span class="k">break</span>;</span>
+<span class="code-line"><span class="ln">573</span>    <span class="k">case</span> <span class="n">6</span>: runSort(sortById, <span class="s">&quot;按学号排序&quot;</span>);   <span class="k">break</span>;</span>
+<span class="code-line"><span class="ln">574</span>    <span class="k">case</span> <span class="n">7</span>: runSort(sortByName, <span class="s">&quot;按姓名排序&quot;</span>); <span class="k">break</span>;</span>
+<span class="code-line"><span class="ln">575</span>    <span class="k">case</span> <span class="n">8</span>: runSort(sortByBirth, <span class="s">&quot;按生日排序&quot;</span>); <span class="k">break</span>;</span>
+<span class="code-line"><span class="ln">576</span>    <span class="k">default</span>:</span>
+<span class="code-line"><span class="ln">577</span>        <span class="k">cout</span> &lt;&lt; <span class="s">&quot;输入的模块编号无效！&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">578</span>        pauseAndReturn();</span>
+<span class="code-line"><span class="ln">579</span>        <span class="k">break</span>;</span>
+<span class="code-line"><span class="ln">580</span>    }</span>
+<span class="code-line"><span class="ln">581</span>}</span></pre></main></body></html>
