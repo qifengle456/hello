@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>showMenu()</title>
+<style>
+body{margin:0;background:#f5f5f2;font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#222}
+header{background:#002fa7;color:#fff;padding:22px 32px}
+header h1{margin:0 0 6px;font-size:24px}
+header p{margin:0;opacity:.85;font-size:14px}
+main{padding:24px 32px;max-width:1100px;margin:0 auto}
+pre{background:#1c1c1c;color:#e8e8e8;padding:18px 20px;border-radius:8px;overflow:auto;font-family:Consolas,"Courier New",monospace;font-size:13.5px;line-height:1.55}
+pre .ln{color:#777;user-select:none;display:inline-block;width:3.2em;text-align:right;margin-right:1.2em}
+.code-line{display:block}
+.k{color:#7fd1ff} .s{color:#e0b56b} .c{color:#8f9b7a} .n{color:#c3a6ff}
+nav{margin:0 0 18px;font-size:14px}
+nav a{color:#002fa7;text-decoration:none;margin-right:16px}
+nav a:hover{text-decoration:underline}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:8px;overflow:hidden}
+th,td{padding:10px 14px;border-bottom:1px solid #e4e4de;text-align:left;font-size:14px}
+th{background:#eee;}
+a{color:#002fa7}
+</style></head><body><header><h1>showMenu()</h1><p>student_register.cpp 第 544–561 行 · void showMenu()</p></header>
+<main><nav><a href="index.html">← 函数索引</a><a href="../index.html">所有函数</a></nav>
+<pre><span class="code-line"><span class="ln">544</span><span class="k">void</span> showMenu()</span>
+<span class="code-line"><span class="ln">545</span>{</span>
+<span class="code-line"><span class="ln">546</span>    clearScreen();</span>
+<span class="code-line"><span class="ln">547</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;+&quot;</span> &lt;&lt; repeatText(<span class="s">&quot;-&quot;</span>, <span class="n">46</span>) &lt;&lt; <span class="s">&quot;+&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">548</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padCenter(<span class="s">&quot;学生信息登记系统&quot;</span>, <span class="n">46</span>) &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">549</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;+&quot;</span> &lt;&lt; repeatText(<span class="s">&quot;-&quot;</span>, <span class="n">46</span>) &lt;&lt; <span class="s">&quot;+&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">550</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;|  &quot;</span> &lt;&lt; padRight(<span class="s">&quot;0. 退出系统&quot;</span>, <span class="n">42</span>) &lt;&lt; <span class="s">&quot;  |&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">551</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;|  &quot;</span> &lt;&lt; padRight(<span class="s">&quot;1. 录入学生信息&quot;</span>, <span class="n">42</span>) &lt;&lt; <span class="s">&quot;  |&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">552</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;|  &quot;</span> &lt;&lt; padRight(<span class="s">&quot;2. 浏览学生信息&quot;</span>, <span class="n">42</span>) &lt;&lt; <span class="s">&quot;  |&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">553</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;|  &quot;</span> &lt;&lt; padRight(<span class="s">&quot;3. 修改学生信息&quot;</span>, <span class="n">42</span>) &lt;&lt; <span class="s">&quot;  |&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">554</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;|  &quot;</span> &lt;&lt; padRight(<span class="s">&quot;4. 删除学生信息&quot;</span>, <span class="n">42</span>) &lt;&lt; <span class="s">&quot;  |&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">555</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;|  &quot;</span> &lt;&lt; padRight(<span class="s">&quot;5. 查询学生信息&quot;</span>, <span class="n">42</span>) &lt;&lt; <span class="s">&quot;  |&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">556</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;|  &quot;</span> &lt;&lt; padRight(<span class="s">&quot;6. 按学号排序&quot;</span>, <span class="n">42</span>) &lt;&lt; <span class="s">&quot;  |&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">557</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;|  &quot;</span> &lt;&lt; padRight(<span class="s">&quot;7. 按姓名排序&quot;</span>, <span class="n">42</span>) &lt;&lt; <span class="s">&quot;  |&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">558</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;|  &quot;</span> &lt;&lt; padRight(<span class="s">&quot;8. 按生日排序&quot;</span>, <span class="n">42</span>) &lt;&lt; <span class="s">&quot;  |&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">559</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;+&quot;</span> &lt;&lt; repeatText(<span class="s">&quot;-&quot;</span>, <span class="n">46</span>) &lt;&lt; <span class="s">&quot;+&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">560</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;请输入模块编号(0-8)：&quot;</span>;</span>
+<span class="code-line"><span class="ln">561</span>}</span></pre></main></body></html>
