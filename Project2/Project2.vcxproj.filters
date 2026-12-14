@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="源文件">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="文档">
+      <UniqueIdentifier>{8B5B0F0E-3E4C-4C63-B2C7-1F0B9B7F6A21}</UniqueIdentifier>
+      <Extensions>md;txt</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="student_register.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="函数与模块说明.md">
+      <Filter>文档</Filter>
+    </None>
+    <None Include="验证记录.md">
+      <Filter>文档</Filter>
+    </None>
+  </ItemGroup>
+</Project>
