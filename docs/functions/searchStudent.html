@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>searchStudent()</title>
+<style>
+body{margin:0;background:#f5f5f2;font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#222}
+header{background:#002fa7;color:#fff;padding:22px 32px}
+header h1{margin:0 0 6px;font-size:24px}
+header p{margin:0;opacity:.85;font-size:14px}
+main{padding:24px 32px;max-width:1100px;margin:0 auto}
+pre{background:#1c1c1c;color:#e8e8e8;padding:18px 20px;border-radius:8px;overflow:auto;font-family:Consolas,"Courier New",monospace;font-size:13.5px;line-height:1.55}
+pre .ln{color:#777;user-select:none;display:inline-block;width:3.2em;text-align:right;margin-right:1.2em}
+.code-line{display:block}
+.k{color:#7fd1ff} .s{color:#e0b56b} .c{color:#8f9b7a} .n{color:#c3a6ff}
+nav{margin:0 0 18px;font-size:14px}
+nav a{color:#002fa7;text-decoration:none;margin-right:16px}
+nav a:hover{text-decoration:underline}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:8px;overflow:hidden}
+th,td{padding:10px 14px;border-bottom:1px solid #e4e4de;text-align:left;font-size:14px}
+th{background:#eee;}
+a{color:#002fa7}
+</style></head><body><header><h1>searchStudent()</h1><p>student_register.cpp 第 392–446 行 · void searchStudent()</p></header>
+<main><nav><a href="index.html">← 函数索引</a><a href="../index.html">所有函数</a></nav>
+<pre><span class="code-line"><span class="ln">392</span><span class="k">void</span> searchStudent()</span>
+<span class="code-line"><span class="ln">393</span>{</span>
+<span class="code-line"><span class="ln">394</span>    clearScreen();</span>
+<span class="code-line"><span class="ln">395</span>    <span class="k">if</span> (n == <span class="n">0</span>)</span>
+<span class="code-line"><span class="ln">396</span>    {</span>
+<span class="code-line"><span class="ln">397</span>        <span class="k">cout</span> &lt;&lt; <span class="s">&quot;没有信息&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">398</span>        pauseAndReturn();</span>
+<span class="code-line"><span class="ln">399</span>        <span class="k">return</span>;</span>
+<span class="code-line"><span class="ln">400</span>    }</span>
+<span class="code-line"><span class="ln">401</span></span>
+<span class="code-line"><span class="ln">402</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;1. 按学号   2. 按姓名：&quot;</span>;</span>
+<span class="code-line"><span class="ln">403</span>    <span class="k">int</span> op = <span class="n">0</span>;</span>
+<span class="code-line"><span class="ln">404</span>    <span class="k">cin</span> &gt;&gt; op;</span>
+<span class="code-line"><span class="ln">405</span>    clearBuf();</span>
+<span class="code-line"><span class="ln">406</span></span>
+<span class="code-line"><span class="ln">407</span>    <span class="k">if</span> (op == <span class="n">1</span>)</span>
+<span class="code-line"><span class="ln">408</span>    {</span>
+<span class="code-line"><span class="ln">409</span>        <span class="k">char</span> id[<span class="n">20</span>] = { <span class="n">0</span> };</span>
+<span class="code-line"><span class="ln">410</span>        <span class="k">cout</span> &lt;&lt; <span class="s">&quot;输入学号：&quot;</span>;</span>
+<span class="code-line"><span class="ln">411</span>        <span class="k">cin</span> &gt;&gt; id;</span>
+<span class="code-line"><span class="ln">412</span>        clearBuf();</span>
+<span class="code-line"><span class="ln">413</span>        <span class="k">int</span> pos = findById(id);</span>
+<span class="code-line"><span class="ln">414</span>        <span class="k">if</span> (pos == -<span class="n">1</span>)</span>
+<span class="code-line"><span class="ln">415</span>        {</span>
+<span class="code-line"><span class="ln">416</span>            <span class="k">cout</span> &lt;&lt; <span class="s">&quot;未找到&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">417</span>        }</span>
+<span class="code-line"><span class="ln">418</span>        <span class="k">else</span></span>
+<span class="code-line"><span class="ln">419</span>        {</span>
+<span class="code-line"><span class="ln">420</span>            showOne(pos);</span>
+<span class="code-line"><span class="ln">421</span>        }</span>
+<span class="code-line"><span class="ln">422</span>    }</span>
+<span class="code-line"><span class="ln">423</span>    <span class="k">else</span> <span class="k">if</span> (op == <span class="n">2</span>)</span>
+<span class="code-line"><span class="ln">424</span>    {</span>
+<span class="code-line"><span class="ln">425</span>        <span class="k">char</span> name[<span class="n">20</span>] = { <span class="n">0</span> };</span>
+<span class="code-line"><span class="ln">426</span>        <span class="k">cout</span> &lt;&lt; <span class="s">&quot;输入姓名：&quot;</span>;</span>
+<span class="code-line"><span class="ln">427</span>        <span class="k">cin</span> &gt;&gt; name;</span>
+<span class="code-line"><span class="ln">428</span>        clearBuf();</span>
+<span class="code-line"><span class="ln">429</span></span>
+<span class="code-line"><span class="ln">430</span>        <span class="k">bool</span> found = <span class="k">false</span>;</span>
+<span class="code-line"><span class="ln">431</span>        <span class="k">for</span> (<span class="k">int</span> k = <span class="n">0</span>; k &lt; n; ++k)</span>
+<span class="code-line"><span class="ln">432</span>        {</span>
+<span class="code-line"><span class="ln">433</span>            <span class="k">if</span> (strcmp(stu[k].name, name) == <span class="n">0</span>)</span>
+<span class="code-line"><span class="ln">434</span>            {</span>
+<span class="code-line"><span class="ln">435</span>                showOne(k);</span>
+<span class="code-line"><span class="ln">436</span>                found = <span class="k">true</span>;</span>
+<span class="code-line"><span class="ln">437</span>            }</span>
+<span class="code-line"><span class="ln">438</span>        }</span>
+<span class="code-line"><span class="ln">439</span>        <span class="k">if</span> (!found) <span class="k">cout</span> &lt;&lt; <span class="s">&quot;未找到&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">440</span>    }</span>
+<span class="code-line"><span class="ln">441</span>    <span class="k">else</span></span>
+<span class="code-line"><span class="ln">442</span>    {</span>
+<span class="code-line"><span class="ln">443</span>        <span class="k">cout</span> &lt;&lt; <span class="s">&quot;输入的编号无效&quot;</span> &lt;&lt; <span class="k">endl</span>;</span>
+<span class="code-line"><span class="ln">444</span>    }</span>
+<span class="code-line"><span class="ln">445</span>    pauseAndReturn();</span>
+<span class="code-line"><span class="ln">446</span>}</span></pre></main></body></html>
