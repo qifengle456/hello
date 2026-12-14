@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>printTable()</title>
+<style>
+body{margin:0;background:#f5f5f2;font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#222}
+header{background:#002fa7;color:#fff;padding:22px 32px}
+header h1{margin:0 0 6px;font-size:24px}
+header p{margin:0;opacity:.85;font-size:14px}
+main{padding:24px 32px;max-width:1100px;margin:0 auto}
+pre{background:#1c1c1c;color:#e8e8e8;padding:18px 20px;border-radius:8px;overflow:auto;font-family:Consolas,"Courier New",monospace;font-size:13.5px;line-height:1.55}
+pre .ln{color:#777;user-select:none;display:inline-block;width:3.2em;text-align:right;margin-right:1.2em}
+.code-line{display:block}
+.k{color:#7fd1ff} .s{color:#e0b56b} .c{color:#8f9b7a} .n{color:#c3a6ff}
+nav{margin:0 0 18px;font-size:14px}
+nav a{color:#002fa7;text-decoration:none;margin-right:16px}
+nav a:hover{text-decoration:underline}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:8px;overflow:hidden}
+th,td{padding:10px 14px;border-bottom:1px solid #e4e4de;text-align:left;font-size:14px}
+th{background:#eee;}
+a{color:#002fa7}
+</style></head><body><header><h1>printTable()</h1><p>student_register.cpp 第 187–212 行 · void printTable()</p></header>
+<main><nav><a href="index.html">← 函数索引</a><a href="../index.html">所有函数</a></nav>
+<pre><span class="code-line"><span class="ln">187</span><span class="k">void</span> printTable()</span>
+<span class="code-line"><span class="ln">188</span>{</span>
+<span class="code-line"><span class="ln">189</span>    printLine();</span>
+<span class="code-line"><span class="ln">190</span>    <span class="k">cout</span> &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padCenter(<span class="s">&quot;学号&quot;</span>, <span class="n">12</span>)</span>
+<span class="code-line"><span class="ln">191</span>         &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padCenter(<span class="s">&quot;姓名&quot;</span>, <span class="n">12</span>)</span>
+<span class="code-line"><span class="ln">192</span>         &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padCenter(<span class="s">&quot;年龄&quot;</span>, <span class="n">4</span>)</span>
+<span class="code-line"><span class="ln">193</span>         &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padCenter(<span class="s">&quot;性别&quot;</span>, <span class="n">4</span>)</span>
+<span class="code-line"><span class="ln">194</span>         &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padCenter(<span class="s">&quot;出生年月&quot;</span>, <span class="n">10</span>)</span>
+<span class="code-line"><span class="ln">195</span>         &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padCenter(<span class="s">&quot;电话&quot;</span>, <span class="n">13</span>)</span>
+<span class="code-line"><span class="ln">196</span>         &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padCenter(<span class="s">&quot;邮箱&quot;</span>, <span class="n">22</span>) &lt;&lt; <span class="s">&quot;|\n&quot;</span>;</span>
+<span class="code-line"><span class="ln">197</span>    printLine();</span>
+<span class="code-line"><span class="ln">198</span></span>
+<span class="code-line"><span class="ln">199</span>    <span class="k">for</span> (<span class="k">int</span> k = <span class="n">0</span>; k &lt; n; ++k)</span>
+<span class="code-line"><span class="ln">200</span>    {</span>
+<span class="code-line"><span class="ln">201</span>        <span class="k">char</span> age[<span class="n">8</span>] = { <span class="n">0</span> };</span>
+<span class="code-line"><span class="ln">202</span>        sprintf_s(age, <span class="k">sizeof</span>(age), <span class="s">&quot;%d&quot;</span>, stu[k].age);</span>
+<span class="code-line"><span class="ln">203</span>        <span class="k">cout</span> &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padRight(fitText(toText(stu[k].id), <span class="n">12</span>), <span class="n">12</span>)</span>
+<span class="code-line"><span class="ln">204</span>             &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padRight(fitText(toText(stu[k].name), <span class="n">12</span>), <span class="n">12</span>)</span>
+<span class="code-line"><span class="ln">205</span>             &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padLeft(age, <span class="n">4</span>)</span>
+<span class="code-line"><span class="ln">206</span>             &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padCenter(fitText(toText(stu[k].sex), <span class="n">4</span>), <span class="n">4</span>)</span>
+<span class="code-line"><span class="ln">207</span>             &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padLeft(fitText(toText(stu[k].birth), <span class="n">10</span>), <span class="n">10</span>)</span>
+<span class="code-line"><span class="ln">208</span>             &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padLeft(fitText(toText(stu[k].phone), <span class="n">13</span>), <span class="n">13</span>)</span>
+<span class="code-line"><span class="ln">209</span>             &lt;&lt; <span class="s">&quot;|&quot;</span> &lt;&lt; padRight(fitText(toText(stu[k].email), <span class="n">22</span>), <span class="n">22</span>) &lt;&lt; <span class="s">&quot;|\n&quot;</span>;</span>
+<span class="code-line"><span class="ln">210</span>    }</span>
+<span class="code-line"><span class="ln">211</span>    printLine();</span>
+<span class="code-line"><span class="ln">212</span>}</span></pre></main></body></html>
